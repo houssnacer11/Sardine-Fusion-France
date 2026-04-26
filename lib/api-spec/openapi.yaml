@@ -3,20 +3,24 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API for Poissonnerie Tunisie - Tunisian seafood e-commerce
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: catalog
+  - name: cart
+  - name: orders
+  - name: account
+  - name: contact
+  - name: home
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +28,743 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /home/landing:
+    get:
+      operationId: getLandingData
+      tags: [home]
+      summary: Aggregated data for homepage (featured products, top categories, banner)
+      responses:
+        "200":
+          description: Landing data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LandingData"
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [catalog]
+      summary: List all categories
+      responses:
+        "200":
+          description: Categories list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /categories/{slug}:
+    get:
+      operationId: getCategoryBySlug
+      tags: [catalog]
+      summary: Get category by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+        "404":
+          description: Not found
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [catalog]
+      summary: List products with filters
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema: { type: string }
+          description: Category slug
+        - name: search
+          in: query
+          required: false
+          schema: { type: string }
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [newest, price_asc, price_desc, popular]
+        - name: minPrice
+          in: query
+          required: false
+          schema: { type: number }
+        - name: maxPrice
+          in: query
+          required: false
+          schema: { type: number }
+        - name: inStock
+          in: query
+          required: false
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: Products list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /products/{slug}:
+    get:
+      operationId: getProductBySlug
+      tags: [catalog]
+      summary: Get product by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Product detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductDetail"
+        "404":
+          description: Not found
+
+  /products/featured:
+    get:
+      operationId: getFeaturedProducts
+      tags: [catalog]
+      summary: Get featured products
+      responses:
+        "200":
+          description: Featured products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /products/bestsellers:
+    get:
+      operationId: getBestsellers
+      tags: [catalog]
+      summary: Get top-selling products
+      responses:
+        "200":
+          description: Bestsellers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /cart/quote:
+    post:
+      operationId: quoteCart
+      tags: [cart]
+      summary: Compute totals (price, shipping, tax) for a cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CartQuoteInput"
+      responses:
+        "200":
+          description: Cart quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CartQuote"
+        "400":
+          description: Invalid items
+
+  /me:
+    get:
+      operationId: getMyProfile
+      tags: [account]
+      summary: Current user profile
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Unauthorized
+
+  /me/addresses:
+    get:
+      operationId: listMyAddresses
+      tags: [account]
+      summary: List user addresses
+      responses:
+        "200":
+          description: Addresses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Address"
+    post:
+      operationId: createMyAddress
+      tags: [account]
+      summary: Create address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddressInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Address"
+
+  /me/addresses/{id}:
+    patch:
+      operationId: updateMyAddress
+      tags: [account]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddressInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Address"
+    delete:
+      operationId: deleteMyAddress
+      tags: [account]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Deleted
+
+  /orders:
+    get:
+      operationId: listMyOrders
+      tags: [orders]
+      summary: List user orders
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Place an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderInput"
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: Invalid order
+
+  /orders/{id}:
+    get:
+      operationId: getMyOrder
+      tags: [orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Order detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Not found
+
+  /orders/{id}/pay:
+    post:
+      operationId: payOrder
+      tags: [orders]
+      summary: Pay for an order (online card simulation)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentInput"
+      responses:
+        "200":
+          description: Payment processed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResult"
+        "402":
+          description: Payment failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResult"
+
+  /me/dashboard:
+    get:
+      operationId: getMyDashboard
+      tags: [account]
+      summary: User dashboard - recent orders, totals, loyalty
+      responses:
+        "200":
+          description: Dashboard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserDashboard"
+
+  /contact:
+    post:
+      operationId: sendContactMessage
+      tags: [contact]
+      summary: Send a contact message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Message received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResult"
+
 components:
   schemas:
     HealthStatus:
       type: object
       properties:
+        status: { type: string }
+      required: [status]
+
+    Category:
+      type: object
+      properties:
+        id: { type: string }
+        slug: { type: string }
+        nameFr: { type: string }
+        nameAr: { type: string }
+        descriptionFr: { type: string }
+        descriptionAr: { type: string }
+        imageUrl: { type: string }
+        productCount: { type: integer }
+      required: [id, slug, nameFr, nameAr, imageUrl, productCount]
+
+    Product:
+      type: object
+      properties:
+        id: { type: string }
+        slug: { type: string }
+        nameFr: { type: string }
+        nameAr: { type: string }
+        shortDescriptionFr: { type: string }
+        shortDescriptionAr: { type: string }
+        priceTnd: { type: number, description: "Price in Tunisian Dinars" }
+        compareAtPriceTnd: { type: number, nullable: true }
+        unit: { type: string, description: "kg, piece, box, etc." }
+        weightG: { type: integer, nullable: true }
+        imageUrl: { type: string }
+        gallery:
+          type: array
+          items: { type: string }
+        categorySlug: { type: string }
+        categoryNameFr: { type: string }
+        categoryNameAr: { type: string }
+        inStock: { type: boolean }
+        stockQuantity: { type: integer }
+        isFeatured: { type: boolean }
+        isNew: { type: boolean }
+        isOnSale: { type: boolean }
+        rating: { type: number }
+        reviewCount: { type: integer }
+        origin: { type: string, description: "e.g. Mahdia, Bizerte" }
+        tags:
+          type: array
+          items: { type: string }
+      required:
+        - id
+        - slug
+        - nameFr
+        - nameAr
+        - priceTnd
+        - unit
+        - imageUrl
+        - gallery
+        - categorySlug
+        - categoryNameFr
+        - categoryNameAr
+        - inStock
+        - stockQuantity
+        - isFeatured
+        - isNew
+        - isOnSale
+        - rating
+        - reviewCount
+        - tags
+
+    ProductDetail:
+      allOf:
+        - $ref: "#/components/schemas/Product"
+        - type: object
+          properties:
+            descriptionFr: { type: string }
+            descriptionAr: { type: string }
+            ingredientsFr: { type: string, nullable: true }
+            ingredientsAr: { type: string, nullable: true }
+            nutritionalInfo:
+              type: object
+              nullable: true
+              properties:
+                energyKcal: { type: number }
+                proteinG: { type: number }
+                fatG: { type: number }
+                carbsG: { type: number }
+                saltG: { type: number }
+            storageInstructionsFr: { type: string, nullable: true }
+            storageInstructionsAr: { type: string, nullable: true }
+            preparationTipsFr: { type: string, nullable: true }
+            preparationTipsAr: { type: string, nullable: true }
+            relatedProducts:
+              type: array
+              items: { $ref: "#/components/schemas/Product" }
+          required: [descriptionFr, descriptionAr, relatedProducts]
+
+    LandingData:
+      type: object
+      properties:
+        heroBanners:
+          type: array
+          items:
+            $ref: "#/components/schemas/Banner"
+        featuredProducts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        newArrivals:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        onSale:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        topCategories:
+          type: array
+          items:
+            $ref: "#/components/schemas/Category"
+        productCount: { type: integer }
+        categoryCount: { type: integer }
+      required:
+        - heroBanners
+        - featuredProducts
+        - newArrivals
+        - onSale
+        - topCategories
+        - productCount
+        - categoryCount
+
+    Banner:
+      type: object
+      properties:
+        id: { type: string }
+        titleFr: { type: string }
+        titleAr: { type: string }
+        subtitleFr: { type: string }
+        subtitleAr: { type: string }
+        imageUrl: { type: string }
+        ctaLabelFr: { type: string }
+        ctaLabelAr: { type: string }
+        ctaHref: { type: string }
+      required: [id, titleFr, titleAr, subtitleFr, subtitleAr, imageUrl, ctaLabelFr, ctaLabelAr, ctaHref]
+
+    CartQuoteItemInput:
+      type: object
+      properties:
+        productId: { type: string }
+        quantity: { type: integer, minimum: 1 }
+      required: [productId, quantity]
+
+    CartQuoteInput:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartQuoteItemInput"
+        governorate: { type: string, nullable: true }
+        couponCode: { type: string, nullable: true }
+      required: [items]
+
+    CartQuoteLine:
+      type: object
+      properties:
+        productId: { type: string }
+        slug: { type: string }
+        nameFr: { type: string }
+        nameAr: { type: string }
+        imageUrl: { type: string }
+        unit: { type: string }
+        quantity: { type: integer }
+        unitPriceTnd: { type: number }
+        lineTotalTnd: { type: number }
+        inStock: { type: boolean }
+        availableStock: { type: integer }
+      required: [productId, slug, nameFr, nameAr, imageUrl, unit, quantity, unitPriceTnd, lineTotalTnd, inStock, availableStock]
+
+    CartQuote:
+      type: object
+      properties:
+        lines:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartQuoteLine"
+        subtotalTnd: { type: number }
+        shippingTnd: { type: number }
+        discountTnd: { type: number }
+        vatTnd: { type: number }
+        totalTnd: { type: number }
+        currency: { type: string, enum: [TND] }
+        freeShippingThresholdTnd: { type: number }
+        appliedCouponCode: { type: string, nullable: true }
+        warnings:
+          type: array
+          items: { type: string }
+      required: [lines, subtotalTnd, shippingTnd, discountTnd, vatTnd, totalTnd, currency, freeShippingThresholdTnd, warnings]
+
+    UserProfile:
+      type: object
+      properties:
+        id: { type: string }
+        email: { type: string }
+        firstName: { type: string, nullable: true }
+        lastName: { type: string, nullable: true }
+        phone: { type: string, nullable: true }
+        createdAt: { type: string }
+      required: [id, email, createdAt]
+
+    Address:
+      type: object
+      properties:
+        id: { type: string }
+        label: { type: string }
+        fullName: { type: string }
+        phone: { type: string }
+        line1: { type: string }
+        line2: { type: string, nullable: true }
+        city: { type: string }
+        governorate: { type: string }
+        postalCode: { type: string }
+        isDefault: { type: boolean }
+      required: [id, label, fullName, phone, line1, city, governorate, postalCode, isDefault]
+
+    AddressInput:
+      type: object
+      properties:
+        label: { type: string }
+        fullName: { type: string }
+        phone: { type: string }
+        line1: { type: string }
+        line2: { type: string, nullable: true }
+        city: { type: string }
+        governorate: { type: string }
+        postalCode: { type: string }
+        isDefault: { type: boolean }
+      required: [label, fullName, phone, line1, city, governorate, postalCode]
+
+    OrderItem:
+      type: object
+      properties:
+        id: { type: string }
+        productId: { type: string }
+        slug: { type: string }
+        nameFr: { type: string }
+        nameAr: { type: string }
+        imageUrl: { type: string }
+        unit: { type: string }
+        quantity: { type: integer }
+        unitPriceTnd: { type: number }
+        lineTotalTnd: { type: number }
+      required: [id, productId, slug, nameFr, nameAr, imageUrl, unit, quantity, unitPriceTnd, lineTotalTnd]
+
+    Order:
+      type: object
+      properties:
+        id: { type: string }
+        reference: { type: string, description: "Human readable order reference" }
         status:
           type: string
+          enum: [pending_payment, paid, processing, shipped, delivered, cancelled]
+        paymentMethod:
+          type: string
+          enum: [card, cash_on_delivery, bank_transfer]
+        paymentStatus:
+          type: string
+          enum: [pending, paid, failed, refunded]
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+        subtotalTnd: { type: number }
+        shippingTnd: { type: number }
+        discountTnd: { type: number }
+        vatTnd: { type: number }
+        totalTnd: { type: number }
+        shippingAddress:
+          $ref: "#/components/schemas/OrderAddress"
+        notes: { type: string, nullable: true }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+        deliveryEstimate: { type: string, nullable: true }
       required:
+        - id
+        - reference
         - status
+        - paymentMethod
+        - paymentStatus
+        - items
+        - subtotalTnd
+        - shippingTnd
+        - discountTnd
+        - vatTnd
+        - totalTnd
+        - shippingAddress
+        - createdAt
+        - updatedAt
 
+    OrderAddress:
+      type: object
+      properties:
+        fullName: { type: string }
+        phone: { type: string }
+        line1: { type: string }
+        line2: { type: string, nullable: true }
+        city: { type: string }
+        governorate: { type: string }
+        postalCode: { type: string }
+      required: [fullName, phone, line1, city, governorate, postalCode]
+
+    CreateOrderInput:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartQuoteItemInput"
+        addressId: { type: string, nullable: true }
+        shippingAddress:
+          $ref: "#/components/schemas/AddressInput"
+        paymentMethod:
+          type: string
+          enum: [card, cash_on_delivery, bank_transfer]
+        couponCode: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+      required: [items, paymentMethod]
+
+    PaymentInput:
+      type: object
+      properties:
+        cardNumber: { type: string }
+        cardHolder: { type: string }
+        expiryMonth: { type: string }
+        expiryYear: { type: string }
+        cvv: { type: string }
+      required: [cardNumber, cardHolder, expiryMonth, expiryYear, cvv]
+
+    PaymentResult:
+      type: object
+      properties:
+        success: { type: boolean }
+        orderId: { type: string }
+        orderReference: { type: string }
+        transactionId: { type: string, nullable: true }
+        messageFr: { type: string }
+        messageAr: { type: string }
+      required: [success, orderId, orderReference, messageFr, messageAr]
+
+    UserDashboard:
+      type: object
+      properties:
+        recentOrders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        totalOrders: { type: integer }
+        totalSpentTnd: { type: number }
+        loyaltyPoints: { type: integer }
+        savedAddressCount: { type: integer }
+      required: [recentOrders, totalOrders, totalSpentTnd, loyaltyPoints, savedAddressCount]
+
+    ContactInput:
+      type: object
+      properties:
+        fullName: { type: string }
+        email: { type: string }
+        phone: { type: string, nullable: true }
+        subject: { type: string }
+        message: { type: string }
+      required: [fullName, email, subject, message]
+
+    ContactResult:
+      type: object
+      properties:
+        id: { type: string }
+        receivedAt: { type: string }
+      required: [id, receivedAt]

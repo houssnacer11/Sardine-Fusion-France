@@ -1,0 +1,319 @@
+uploads = []
+
+[[generated]]
+id = "IBU8mNjE3HKnFZSqqKmFE"
+uri = "file://artifacts/poissonnerie/public/logo.png"
+type = "image"
+title = "Brand Logo Poissonnerie Tunisie PNG"
+
+[[generated]]
+id = "rxuwvt_1ccpfXvp2P0rhy"
+uri = "file://artifacts/poissonnerie/src/assets/images/hero-boat.png"
+type = "image"
+title = "Fishing boat at sunrise"
+
+[[generated]]
+id = "1oLPG7ztT9RJoIR6qOvjd"
+uri = "file://artifacts/poissonnerie/src/assets/images/hero-fish.png"
+type = "image"
+title = "Fresh fish on ice"
+
+[[generated]]
+id = "zmWPDEPXwRhTsmTh2KNPi"
+uri = "file://artifacts/poissonnerie/src/assets/images/hero-sardines.png"
+type = "image"
+title = "Grilled sardines on plate"
+
+[[generated]]
+id = "p5jKBFm2RqCvW8Ehbieho"
+uri = "file://artifacts/poissonnerie/src/assets/images/hero-couscous.png"
+type = "image"
+title = "Couscous au poisson"
+
+[[generated]]
+id = "xuDMvzsCAy0fHxRkdxnR7"
+uri = "file://artifacts/poissonnerie/src/assets/images/cat-poissons-frais.png"
+type = "image"
+title = "Category Poissons frais"
+
+[[generated]]
+id = "1NhRPPsyi9BsvD3947i-S"
+uri = "file://artifacts/poissonnerie/src/assets/images/cat-fruits-de-mer.png"
+type = "image"
+title = "Category Fruits de mer"
+
+[[generated]]
+id = "qGoEt_K0z-JR6wn1CaBaX"
+uri = "file://artifacts/poissonnerie/src/assets/images/cat-surgeles.png"
+type = "image"
+title = "Category Surgelés"
+
+[[generated]]
+id = "wiGrUzA2e8rt07XYLK1ZD"
+uri = "file://artifacts/poissonnerie/src/assets/images/cat-conserves.png"
+type = "image"
+title = "Category Conserves"
+
+[[generated]]
+id = "5wwJ57ZdPWXrXVfxoIVTQ"
+uri = "file://artifacts/poissonnerie/src/assets/images/cat-preparations.png"
+type = "image"
+title = "Category Préparations cuisinées"
+
+[[outputs]]
+id = "DeyhCV3ZqFA8DX8uTeU1N"
+uri = "file://attached_assets/stock_images/dorade-royale.jpg"
+type = "image"
+title = "fresh sea bream dorade fish on ice market"
+
+[[outputs]]
+id = "P0aI9CTHdKO2Mlpa-C2Y8"
+uri = "file://attached_assets/stock_images/thon-rouge.jpg"
+type = "image"
+title = "fresh tuna fillet red tuna fish"
+
+[[outputs]]
+id = "WUpTiuIPbq6Ctg0J1MtW-"
+uri = "file://attached_assets/stock_images/sardines-fraiches.jpg"
+type = "image"
+title = "fresh sardines whole on ice"
+
+[[outputs]]
+id = "o1k6kfRRjpE0qvdFlWKlS"
+uri = "file://attached_assets/stock_images/rouget.jpg"
+type = "image"
+title = "fresh red mullet rouget fish on ice"
+
+[[outputs]]
+id = "xAinlBS0Wo6U1VHdOmk5R"
+uri = "file://attached_assets/stock_images/anchois-frais.jpg"
+type = "image"
+title = "fresh anchovies whole small fish"
+
+[[outputs]]
+id = "MPsf2OJPjk669PeppbhxB"
+uri = "file://attached_assets/stock_images/maquereau.jpg"
+type = "image"
+title = "fresh mackerel whole fish on ice"
+
+[[outputs]]
+id = "EfHWM-Ko6l8MQdR9ieohq"
+uri = "file://attached_assets/stock_images/loup-bar.jpg"
+type = "image"
+title = "fresh sea bass loup whole fish"
+
+[[outputs]]
+id = "L0voTcfE-eLXOkUYmn3f_"
+uri = "file://attached_assets/stock_images/mérou.jpg"
+type = "image"
+title = "fresh grouper merou fish on ice"
+
+[[outputs]]
+id = "7ofDujF84aCGSSoSWk606"
+uri = "file://attached_assets/stock_images/mulet.jpg"
+type = "image"
+title = "fresh mullet fish whole on ice"
+
+[[outputs]]
+id = "38N6VmSY6pSLYVLI0ObzV"
+uri = "file://attached_assets/stock_images/pageot.jpg"
+type = "image"
+title = "fresh pageot pagre fish on ice"
+
+[[outputs]]
+id = "vb_yvDosxb5O3NuOPXnFH"
+uri = "file://attached_assets/stock_images/poulpe.jpg"
+type = "image"
+title = "fresh octopus tentacles raw"
+
+[[outputs]]
+id = "K5Ne9Gel6BOcu-HP7m3D9"
+uri = "file://attached_assets/stock_images/calamar.jpg"
+type = "image"
+title = "fresh squid calamari cleaned raw"
+
+[[outputs]]
+id = "fzvbNTH0Yc8ksdZJsEMGD"
+uri = "file://attached_assets/stock_images/crevettes-roses.jpg"
+type = "image"
+title = "fresh pink shrimp prawns pile"
+
+[[outputs]]
+id = "0fMiSlxC0kaF6WlG4Awqv"
+uri = "file://attached_assets/stock_images/crevettes-royales.jpg"
+type = "image"
+title = "fresh large king prawns"
+
+[[outputs]]
+id = "QzOZ8eQyjjAb5c-fi3I7G"
+uri = "file://attached_assets/stock_images/moules.jpg"
+type = "image"
+title = "fresh mussels in shell pile"
+
+[[outputs]]
+id = "ksdH5O91bmeYqA5N_QcG6"
+uri = "file://attached_assets/stock_images/palourdes.jpg"
+type = "image"
+title = "fresh clams shellfish raw"
+
+[[outputs]]
+id = "Q0icuwZog5rFpV035lAcR"
+uri = "file://attached_assets/stock_images/seiches.jpg"
+type = "image"
+title = "fresh cuttlefish seiches whole"
+
+[[outputs]]
+id = "kQkEzKGM0_8O_ypIfGAP7"
+uri = "file://attached_assets/stock_images/langoustines.jpg"
+type = "image"
+title = "fresh langoustines norway lobster"
+
+[[outputs]]
+id = "IfS0t_39_OBr9PTKuJOfM"
+uri = "file://attached_assets/stock_images/filets-merlu-surgeles.jpg"
+type = "image"
+title = "frozen white fish fillets pack"
+
+[[outputs]]
+id = "iLrUcx9NZdWdLm1OBZiFr"
+uri = "file://attached_assets/stock_images/crevettes-surgelees.jpg"
+type = "image"
+title = "frozen prawns shrimp bag"
+
+[[outputs]]
+id = "qnDUZeHpE-RTTlvUgGcuL"
+uri = "file://attached_assets/stock_images/calamars-surgeles.jpg"
+type = "image"
+title = "frozen squid rings pack"
+
+[[outputs]]
+id = "lBtK2t65PIgNycIMymXI6"
+uri = "file://attached_assets/stock_images/mix-fruits-mer-surgele.jpg"
+type = "image"
+title = "frozen seafood mix pack"
+
+[[outputs]]
+id = "OpWxjEv06Pj16q3Skv121"
+uri = "file://attached_assets/stock_images/thon-conserve.jpg"
+type = "image"
+title = "canned tuna can opened jar"
+
+[[outputs]]
+id = "xQt8scFI0CnB3khrttKEY"
+uri = "file://attached_assets/stock_images/sardines-conserve.jpg"
+type = "image"
+title = "sardine can in olive oil"
+
+[[outputs]]
+id = "cfiOfCR0Xb8uq1nQhs0u4"
+uri = "file://attached_assets/stock_images/anchois-marines.jpg"
+type = "image"
+title = "marinated anchovies in oil jar"
+
+[[outputs]]
+id = "3aoKEoV-3XlXZZ28IZuxW"
+uri = "file://attached_assets/stock_images/maquereau-conserve.jpg"
+type = "image"
+title = "canned mackerel fish jar"
+
+[[outputs]]
+id = "fORLxUuZbF7FciXAqYPFD"
+uri = "file://attached_assets/stock_images/saumon-fume.jpg"
+type = "image"
+title = "smoked salmon slices on plate"
+
+[[outputs]]
+id = "NUWeyoxKJ_jN5rul8frfF"
+uri = "file://attached_assets/stock_images/maquereau-fume.jpg"
+type = "image"
+title = "smoked mackerel fillets"
+
+[[outputs]]
+id = "tDSaBqxLg-9rVVrBZHY38"
+uri = "file://attached_assets/stock_images/thon-fume.jpg"
+type = "image"
+title = "smoked tuna slices charcuterie"
+
+[[outputs]]
+id = "WCgrDz_gzS61aF9kt0CsJ"
+uri = "file://attached_assets/stock_images/briks-thon.jpg"
+type = "image"
+title = "tunisian brik tuna pastry plate"
+
+[[outputs]]
+id = "-Kf4Iu7HUZ9V8yzXWBkUl"
+uri = "file://attached_assets/stock_images/couscous-poisson.jpg"
+type = "image"
+title = "fish couscous tunisian dish bowl"
+
+[[outputs]]
+id = "ODBp6CtPOPOwGmUyGWs7S"
+uri = "file://attached_assets/stock_images/poisson-grille.jpg"
+type = "image"
+title = "grilled whole fish lemon plate mediterranean"
+
+[[outputs]]
+id = "3ANXPtTVUsPXX102JId9g"
+uri = "file://attached_assets/stock_images/poissons-frais.jpg"
+type = "image"
+title = "fresh whole fish on ice display fishmonger"
+
+[[outputs]]
+id = "RXtnxoHdXnVuxn7_SeshM"
+uri = "file://attached_assets/stock_images/fruits-de-mer.jpg"
+type = "image"
+title = "shellfish seafood platter octopus shrimp"
+
+[[outputs]]
+id = "qvW7-kd0Bu3LX7yAA-B5Q"
+uri = "file://attached_assets/stock_images/surgeles.jpg"
+type = "image"
+title = "frozen seafood fish ice freezer"
+
+[[outputs]]
+id = "KX0vh10wI44WUy-_RDlN6"
+uri = "file://attached_assets/stock_images/conserves.jpg"
+type = "image"
+title = "canned fish jars sardines tuna shelf"
+
+[[outputs]]
+id = "ENQYDN_ibYiOunsedhuFl"
+uri = "file://attached_assets/stock_images/preparations.jpg"
+type = "image"
+title = "tunisian seafood prepared meal couscous"
+
+[[outputs]]
+id = "Vub5EWc87UKHGHLN5Wbf4"
+uri = "file://attached_assets/stock_images/poissons-fumes.jpg"
+type = "image"
+title = "smoked fish salmon platter charcuterie"
+
+[[outputs]]
+id = "mE7XVJy0olDo1yMArcuO9"
+uri = "file://attached_assets/stock_images/hero-1.jpg"
+type = "image"
+title = "tunisian fishing boat sunrise mediterranean coast"
+
+[[outputs]]
+id = "rsoGuTZVj8sqSbad5pA9r"
+uri = "file://attached_assets/stock_images/hero-2.jpg"
+type = "image"
+title = "fresh sardines mediterranean ice market"
+
+[[outputs]]
+id = "xmbjQuZ0ypIQ3_DKp_i1P"
+uri = "file://attached_assets/stock_images/hero-3.jpg"
+type = "image"
+title = "delivery box seafood fresh fish home"
+
+[[outputs]]
+id = "8AGwZXW7yQtOut5UZZJHz"
+uri = "file://attached_assets/stock_images/fishermen.jpg"
+type = "image"
+title = "tunisian fishermen mediterranean port boats"
+
+[[outputs]]
+id = "sK0UV6SIR8Z0IZljQ70bl"
+uri = "file://attached_assets/stock_images/port-mahdia.jpg"
+type = "image"
+title = "mahdia tunisia fishing port boats colorful"
